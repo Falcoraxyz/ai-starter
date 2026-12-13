@@ -20,7 +20,7 @@
    git push -u origin main
    ```
 
-4. Di **Settings → General → Social preview**, unggah `assets/social-preview-ID.png` dan `assets/social-preview-EN.png`; yang tampil bergantung pada bahasa yang dipilih pengguna.
+4. Di **Settings → General → Social preview**, unggah **satu** gambar: `assets/social-preview-ID.png` (1280×640, sekitar 73 KB) untuk audiens Indonesia, atau `assets/social-preview-EN.png` untuk versi Inggris. GitHub hanya menyimpan satu gambar per repo, jadi pilih yang paling mewakili; file satunya tetap berguna untuk unggahan manual di tempat lain (postingan, npm, dan sebagainya).
 5. Di **Settings → Code security**, aktifkan *Private vulnerability reporting* (dipakai oleh `SECURITY.md`).
 6. Tambahkan topik: `ai`, `claude-code`, `codex`, `antigravity`, `agents-md`, `beginners`, `skills`.
 7. Beri tag rilis agar pengguna bisa menyematkan versi: `git tag v0.1.0 && git push --tags`. Pengguna yang ingin versi tetap memakai `npx github:Falcoraxyz/ai-starter#v0.1.0`.

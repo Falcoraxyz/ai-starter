@@ -20,7 +20,7 @@
    git push -u origin main
    ```
 
-4. In **Settings → General → Social preview**, upload `assets/social-preview-ID.png` and `assets/social-preview-EN.png`; the one shown depends on the language the user picks.
+4. In **Settings → General → Social preview**, upload **one** image: `assets/social-preview-ID.png` (1280×640, about 73 KB) for the Indonesian audience, or `assets/social-preview-EN.png` for the English version. GitHub stores only one image per repo, so pick the one that represents it best; the other file is still useful for manual uploads elsewhere (posts, npm, and so on).
 5. In **Settings → Code security**, enable *Private vulnerability reporting* (used by `SECURITY.md`).
 6. Add topics: `ai`, `claude-code`, `codex`, `antigravity`, `agents-md`, `beginners`, `skills`.
 7. Tag a release so users can pin a version: `git tag v0.1.0 && git push --tags`. Users who want a fixed version run `npx github:Falcoraxyz/ai-starter#v0.1.0`.
