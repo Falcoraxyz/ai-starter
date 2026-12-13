@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test, { after } from 'node:test';
@@ -17,7 +17,8 @@ after(() => {
 });
 
 function sandbox({ claude = true } = {}) {
-  const base = mkdtempSync(join(tmpdir(), 'iina-c-'));
+  // realpathSync: di macOS $TMPDIR ada di /var, sedangkan cwd dilaporkan /private/var.
+  const base = realpathSync(mkdtempSync(join(tmpdir(), 'iina-c-')));
   created.push(base);
   const bindir = join(base, 'bin');
   const proj = join(base, 'proj');

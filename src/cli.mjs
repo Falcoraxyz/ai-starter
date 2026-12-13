@@ -1,3 +1,4 @@
+import { realpathSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { parse as parsePath } from 'node:path';
 import { loadCatalog, SCOPES } from './catalog.mjs';
@@ -5,6 +6,16 @@ import { copyFoundation, readPkg, selfCommand } from './foundation.mjs';
 import { makeT, pickLang } from './i18n.mjs';
 import { run, versionOf, which } from './system.mjs';
 import { ask, bold, choose, cyan, dim, green, isTTY, pause, red, yellow } from './ui.mjs';
+
+// macOS memberi /var/... untuk folder sementara, padahal cwd-nya /private/var/....
+// Samakan dulu supaya perbandingan path tidak salah.
+const canonical = (p) => {
+  try {
+    return realpathSync(p);
+  } catch {
+    return p;
+  }
+};
 
 const LOGO = [
   ' ___  ___  _  _    _   ',
@@ -239,9 +250,9 @@ const hasPython = () => Boolean(which('python3') || which('python') || which('py
 // ---------- commands ----------
 
 async function setup(o, t, catalog) {
-  const cwd = process.cwd();
+  const cwd = canonical(process.cwd());
   banner(t);
-  if (cwd === homedir() || parsePath(cwd).root === cwd) {
+  if (cwd === canonical(homedir()) || parsePath(cwd).root === cwd) {
     console.error(red(t('badCwd')));
     return 1;
   }
