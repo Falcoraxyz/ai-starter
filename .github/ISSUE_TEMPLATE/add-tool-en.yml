@@ -1,0 +1,29 @@
+name: Suggest an AI or pack (EN)
+description: Propose an AI CLI or pack to add to the catalog
+labels: [katalog]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name and official link
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Install command according to the official documentation
+      description: Paste the command and a link to the documentation page that contains it.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: How does this help beginners?
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Behavior users should know about
+      description: Automatic hooks, telemetry, permissions requested, prerequisites (e.g. Python).

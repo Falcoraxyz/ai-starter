@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "agents": [
+    { "id": "claude", "name": "Claude Code", "bins": ["claude"], "launch": { "mode": "arg" }, "install": "https://claude.com/product/claude-code" },
+    { "id": "codex", "name": "Codex CLI", "bins": ["codex"], "launch": { "mode": "arg" }, "install": "https://github.com/openai/codex" },
+    { "id": "gemini", "name": "Gemini CLI", "bins": ["gemini"], "launch": { "mode": "flag", "flag": "-i" }, "install": "https://github.com/google-gemini/gemini-cli" },
+    { "id": "antigravity", "name": "Antigravity CLI", "bins": ["agy"], "launch": { "mode": "manual" }, "install": "https://antigravity.google/docs/cli" },
+    { "id": "opencode", "name": "OpenCode", "bins": ["opencode"], "launch": { "mode": "manual" }, "install": "https://opencode.ai" }
+  ],
+  "packs": [
+    {
+      "id": "core",
+      "default": true,
+      "name": { "id": "Fondasi proses (Superpowers)", "en": "Process foundation (Superpowers)" },
+      "summary": {
+        "id": "AI berpikir dulu (brainstorming, rencana, tes, review) sebelum menulis kode.",
+        "en": "The AI thinks first (brainstorming, plan, tests, review) before writing code."
+      },
+      "homepage": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "steps": [
+        { "agent": "claude", "run": ["claude", "plugin", "install", "superpowers@claude-plugins-official"], "source": "https://github.com/obra/superpowers#claude-code" },
+        { "agent": "gemini", "run": ["gemini", "extensions", "install", "https://github.com/obra/superpowers"], "source": "https://github.com/obra/superpowers#gemini-cli" },
+        { "agent": "antigravity", "run": ["agy", "plugin", "install", "https://github.com/obra/superpowers"], "source": "https://github.com/obra/superpowers#antigravity" },
+        {
+          "agent": "codex",
+          "manual": {
+            "id": "Di Codex ketik /plugins, cari \"superpowers\", lalu pilih Install Plugin.",
+            "en": "In Codex type /plugins, search for \"superpowers\", then choose Install Plugin."
+          },
+          "source": "https://github.com/obra/superpowers#codex-cli"
+        },
+        {
+          "agent": "opencode",
+          "manual": {
+            "id": "Katakan ke OpenCode: Fetch and follow instructions from https://raw.githubusercontent.com/obra/superpowers/refs/heads/main/.opencode/INSTALL.md",
+            "en": "Tell OpenCode: Fetch and follow instructions from https://raw.githubusercontent.com/obra/superpowers/refs/heads/main/.opencode/INSTALL.md"
+          },
+          "source": "https://github.com/obra/superpowers#opencode"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "name": { "id": "Desain anti-slop (Impeccable + UI UX Pro Max)", "en": "Anti-slop design (Impeccable + UI UX Pro Max)" },
+      "summary": {
+        "id": "Sistem desain per jenis bisnis, ditambah reviewer UI yang menangkap tampilan 'buatan AI'. Butuh Python 3.",
+        "en": "A design system per business type, plus a UI reviewer that catches 'AI-made' looks. Needs Python 3."
+      },
+      "homepage": "https://github.com/pbakaus/impeccable",
+      "license": "Apache-2.0 (Impeccable), MIT (UI UX Pro Max)",
+      "needs": ["python"],
+      "steps": [
+        {
+          "agent": "*",
+          "scopes": {
+            "project": ["npx", "-y", "impeccable", "install", "--scope=project"],
+            "global": ["npx", "-y", "impeccable", "install", "--scope=global"]
+          },
+          "interactive": true,
+          "note": {
+            "id": "Scope sudah diatur. Installer masih bisa bertanya soal hook otomatis; baca docs/KEAMANAN.md sebelum menerimanya.",
+            "en": "Scope is already set. The installer may still ask about the automatic hook; read docs/en/SECURITY.md before accepting it."
+          },
+          "source": "https://github.com/pbakaus/impeccable#installation"
+        },
+        {
+          "agent": "claude",
+          "scopes": {
+            "project": ["npx", "-y", "ui-ux-pro-max-cli", "init", "--ai", "claude"],
+            "global": ["npx", "-y", "ui-ux-pro-max-cli", "init", "--ai", "claude", "--global"]
+          },
+          "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill#using-cli-recommended"
+        },
+        {
+          "agent": "antigravity",
+          "scopes": {
+            "project": ["npx", "-y", "ui-ux-pro-max-cli", "init", "--ai", "antigravity"],
+            "global": ["npx", "-y", "ui-ux-pro-max-cli", "init", "--ai", "antigravity", "--global"]
+          },
+          "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill#global-install-available-for-all-projects"
+        },
+        {
+          "agent": "codex",
+          "scopes": {
+            "project": ["npx", "-y", "ui-ux-pro-max-cli", "init", "--ai", "codex"],
+            "global": ["npx", "-y", "ui-ux-pro-max-cli", "init", "--ai", "codex", "--global"]
+          },
+          "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill#using-cli-recommended"
+        },
+        {
+          "agent": "gemini",
+          "scopes": {
+            "project": ["npx", "-y", "ui-ux-pro-max-cli", "init", "--ai", "gemini"],
+            "global": ["npx", "-y", "ui-ux-pro-max-cli", "init", "--ai", "gemini", "--global"]
+          },
+          "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill#using-cli-recommended"
+        },
+        {
+          "agent": "opencode",
+          "scopes": {
+            "project": ["npx", "-y", "ui-ux-pro-max-cli", "init", "--ai", "opencode"],
+            "global": ["npx", "-y", "ui-ux-pro-max-cli", "init", "--ai", "opencode", "--global"]
+          },
+          "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill#using-cli-recommended"
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "name": { "id": "Tulisan manusiawi (Humanizer)", "en": "Human-sounding writing (Humanizer)" },
+      "summary": {
+        "id": "Merapikan teks (copy UI, README, dokumentasi) agar tidak terbaca seperti tulisan AI. Hanya mengedit prosa.",
+        "en": "Cleans up text (UI copy, README, docs) so it does not read like AI writing. Edits prose only."
+      },
+      "homepage": "https://github.com/blader/humanizer",
+      "license": "MIT",
+      "steps": [
+        {
+          "agent": "claude",
+          "scopes": {
+            "project": ["claude", "plugin", "marketplace", "add", "blader/humanizer", "--scope", "project"],
+            "global": ["claude", "plugin", "marketplace", "add", "blader/humanizer", "--scope", "user"]
+          },
+          "source": "https://github.com/blader/humanizer#claude-code"
+        },
+        {
+          "agent": "claude",
+          "scopes": {
+            "project": ["claude", "plugin", "install", "humanizer@humanizer", "--scope", "project"],
+            "global": ["claude", "plugin", "install", "humanizer@humanizer", "--scope", "user"]
+          },
+          "note": {
+            "id": "Butuh Claude Code 2.1.142 atau lebih baru. Bila lebih lama: npx skills add blader/humanizer --global --agent claude-code",
+            "en": "Needs Claude Code 2.1.142 or newer. If older: npx skills add blader/humanizer --global --agent claude-code"
+          },
+          "source": "https://github.com/blader/humanizer#claude-code"
+        },
+        {
+          "agent": "codex",
+          "scopes": {
+            "project": ["npx", "-y", "skills", "add", "blader/humanizer", "--agent", "codex"],
+            "global": ["npx", "-y", "skills", "add", "blader/humanizer", "--global", "--agent", "codex"]
+          },
+          "source": "https://github.com/blader/humanizer#codex"
+        },
+        {
+          "agents": ["gemini", "antigravity", "opencode"],
+          "scopes": {
+            "project": ["npx", "-y", "skills", "add", "blader/humanizer", "--agent", "*"],
+            "global": ["npx", "-y", "skills", "add", "blader/humanizer", "--global", "--agent", "*"]
+          },
+          "note": {
+            "id": "Memasang untuk semua AI yang didukung Skills CLI, bukan hanya yang kamu pakai.",
+            "en": "Installs for every AI the Skills CLI supports, not only the ones you use."
+          },
+          "source": "https://github.com/blader/humanizer#other-agents"
+        }
+      ]
+    },
+    {
+      "id": "lean",
+      "name": { "id": "Kode seperlunya (Ponytail)", "en": "Just-enough code (Ponytail)" },
+      "summary": {
+        "id": "AI menulis kode seperlunya: pakai yang sudah ada dulu, tanpa membuang validasi dan keamanan.",
+        "en": "The AI writes just enough code: reuse what exists first, without cutting validation or security."
+      },
+      "homepage": "https://github.com/DietrichGebert/ponytail",
+      "license": "MIT",
+      "steps": [
+        {
+          "agent": "claude",
+          "scopes": {
+            "project": ["claude", "plugin", "marketplace", "add", "DietrichGebert/ponytail", "--scope", "project"],
+            "global": ["claude", "plugin", "marketplace", "add", "DietrichGebert/ponytail", "--scope", "user"]
+          },
+          "source": "https://github.com/DietrichGebert/ponytail#install"
+        },
+        {
+          "agent": "claude",
+          "scopes": {
+            "project": ["claude", "plugin", "install", "ponytail@ponytail", "--scope", "project"],
+            "global": ["claude", "plugin", "install", "ponytail@ponytail", "--scope", "user"]
+          },
+          "source": "https://github.com/DietrichGebert/ponytail#install"
+        },
+        { "agent": "codex", "run": ["codex", "plugin", "marketplace", "add", "DietrichGebert/ponytail"], "source": "https://github.com/DietrichGebert/ponytail#install" },
+        {
+          "agent": "codex",
+          "run": ["codex", "plugin", "add", "ponytail@ponytail"],
+          "note": {
+            "id": "Setelah ini buka /hooks di Codex, percayai dua hook-nya, lalu mulai thread baru.",
+            "en": "After this, open /hooks in Codex, trust its two hooks, then start a new thread."
+          },
+          "source": "https://github.com/DietrichGebert/ponytail#install"
+        },
+        {
+          "agents": ["gemini", "antigravity", "opencode"],
+          "manual": {
+            "id": "Ikuti panduan per AI di https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md atau salin AGENTS.md dari repo itu ke proyekmu.",
+            "en": "Follow the per-AI guide at https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md or copy AGENTS.md from that repo into your project."
+          },
+          "source": "https://github.com/DietrichGebert/ponytail#install"
+        }
+      ]
+    }
+  ]
+}

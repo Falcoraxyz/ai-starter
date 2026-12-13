@@ -1,0 +1,48 @@
+{
+  "name": "ai-starter",
+  "version": "0.1.0",
+  "description": "IINA — AI Starter: satu perintah untuk pemula / one command for beginners. Mendeteksi AI CLI yang sudah terpasang, memasang paket starter yang aman, lalu AI-mu membangun pondasi kerjanya. Detects installed AI CLIs, installs safe starter packs, then your AI builds the working foundation.",
+  "type": "module",
+  "bin": {
+    "ai-starter": "bin/ai-starter.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "catalog",
+    "foundation",
+    "docs",
+    "assets/logo.svg",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node bin/ai-starter.mjs",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Falcoraxyz/ai-starter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Falcoraxyz/ai-starter/issues"
+  },
+  "homepage": "https://github.com/Falcoraxyz/ai-starter#readme",
+  "keywords": [
+    "ai",
+    "starter",
+    "beginner",
+    "claude-code",
+    "codex",
+    "antigravity",
+    "gemini-cli",
+    "opencode",
+    "agents-md",
+    "skills"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t d">
+  <title id="t">IINA</title>
+  <desc id="d">Angka Romawi II (dua pilar) disambung huruf N dan A, berdiri di atas garis fondasi.</desc>
+  <rect width="512" height="512" rx="112" fill="#0E1330"/>
+  <g transform="translate(0,-18)">
+    <g fill="#F4EFE6">
+      <rect x="70" y="168" width="64" height="16" rx="2"/>
+      <rect x="87" y="184" width="30" height="152"/>
+      <rect x="70" y="336" width="64" height="16" rx="2"/>
+      <rect x="142" y="168" width="64" height="16" rx="2"/>
+      <rect x="159" y="184" width="30" height="152"/>
+      <rect x="142" y="336" width="64" height="16" rx="2"/>
+    </g>
+    <g fill="#F5B83D">
+      <path d="M226 352V168H262L292 262V168H322V352H288L256 252V352Z"/>
+      <path fill-rule="evenodd" d="M336 352L376 168H400L440 352H408L401.5 322H374.5L368 352ZM388 262L379.3 300H396.7Z"/>
+    </g>
+    <rect x="70" y="372" width="370" height="8" rx="4" fill="#F5B83D" opacity=".9"/>
+  </g>
+</svg>

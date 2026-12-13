@@ -1,0 +1,33 @@
+name: Laporan bug (ID)
+description: Ada yang tidak jalan atau membingungkan
+labels: [bug]
+body:
+  - type: textarea
+    id: apa
+    attributes:
+      label: Apa yang terjadi?
+      description: Ceritakan dengan bahasamu sendiri. Sertakan pesan error bila ada.
+    validations:
+      required: true
+  - type: textarea
+    id: langkah
+    attributes:
+      label: Perintah yang kamu jalankan
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: lingkungan
+    attributes:
+      label: Hasil `npx github:Falcoraxyz/ai-starter doctor`
+      render: text
+      description: Jangan sertakan rahasia apa pun.
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Sistem operasi
+      placeholder: Windows 11 / macOS 15 / Ubuntu 24.04
+    validations:
+      required: true

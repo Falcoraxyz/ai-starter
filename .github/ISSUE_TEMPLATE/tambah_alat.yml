@@ -1,0 +1,29 @@
+name: Usul AI atau paket baru (ID)
+description: Usulkan AI CLI atau paket untuk ditambahkan ke katalog
+labels: [katalog]
+body:
+  - type: input
+    id: nama
+    attributes:
+      label: Nama dan tautan resmi
+    validations:
+      required: true
+  - type: textarea
+    id: perintah
+    attributes:
+      label: Perintah pemasangan menurut dokumentasi resmi
+      description: Tempel perintahnya dan tautan halaman dokumentasi yang memuatnya.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: kenapa
+    attributes:
+      label: Kenapa ini membantu pemula?
+    validations:
+      required: true
+  - type: textarea
+    id: perilaku
+    attributes:
+      label: Perilaku yang perlu diketahui pengguna
+      description: Hook otomatis, telemetri, izin yang diminta, prasyarat (mis. Python).

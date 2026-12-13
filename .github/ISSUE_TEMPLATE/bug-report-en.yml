@@ -1,0 +1,33 @@
+name: Bug report (EN)
+description: Something does not work or is confusing
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Describe it in your own words. Include the error message if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: The command you ran
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Output of `npx github:Falcoraxyz/ai-starter doctor --lang en`
+      render: text
+      description: Do not include any secrets.
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Windows 11 / macOS 15 / Ubuntu 24.04
+    validations:
+      required: true
